@@ -3,5 +3,5 @@
 .c-when { color: var(--muted); font-size: var(--fs-2); }
 .c-title { font-size: var(--fs-3); font-weight: 500; }
 .c-org { color: var(--muted); }
-.c-desc { margin-top: var(--s-2); max-width: 62ch; }
+.c-desc { margin-top: var(--s-2); max-width: 78ch; }
 @media (max-width: 719px) { .c-row { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); } }

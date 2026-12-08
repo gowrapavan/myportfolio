@@ -18,7 +18,7 @@ export default function ProjectCover({ project, eager = false }: { project: Proj
         src={project.image}
         alt={`Screenshot of ${project.title}`}
         width={1200}
-        height={600}
+        height={675}
         loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         onError={() => setFailed(true)}

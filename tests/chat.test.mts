@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 
 process.env.GROQ_API_KEY = 'test-groq-key-1234567890';
-const { default: handler, validateMessages, retryDelayMs, toGeminiContents, fallbackAnswer, cleanKey } = await import('../netlify/functions/chat.mts');
+const { default: handler, validateMessages, retryDelayMs, toGeminiContents, fallbackAnswer, cleanKey, originAllowed } = await import('../netlify/functions/chat.mts');
 
 const ORIGIN = 'https://gowrapavan.netlify.app';
 let captured: any = null;
@@ -193,4 +193,14 @@ test('experience claims: independent projects since 2025, freelance clients sinc
   assert.match(sys, /independent projects since 2025/i);
   assert.match(sys, /early 2026/i);
   assert.doesNotMatch(sys, /1.2 years|since 2024\)/);
+});
+
+test('originAllowed accepts Vercel deploy hosts and ALLOWED_ORIGINS, and rejects strangers', () => {
+  const req = (o?: string) => new Request('https://x.test/api/chat', { method: 'POST', headers: o ? { origin: o } : {} });
+  const env = { VERCEL_URL: 'myportfolio-abc.vercel.app', VERCEL_PROJECT_PRODUCTION_URL: 'myportfolio.vercel.app', ALLOWED_ORIGINS: 'https://gowra.dev, https://www.gowra.dev/' };
+  assert.equal(originAllowed(req('https://myportfolio-abc.vercel.app'), env), true);
+  assert.equal(originAllowed(req('https://myportfolio.vercel.app'), env), true);
+  assert.equal(originAllowed(req('https://www.gowra.dev'), env), true);
+  assert.equal(originAllowed(req('https://evil.example'), env), false);
+  assert.equal(originAllowed(req(), env), false);
 });

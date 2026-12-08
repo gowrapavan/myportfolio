@@ -4,7 +4,7 @@
 .field input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: none; color: var(--ink); font-size: var(--fs-3); }
 .field input::placeholder { color: var(--muted); }
 .field-wide { width: min(320px, 100%); }
-.lede { max-width: 62ch; margin-bottom: var(--s-5); color: var(--muted); font-size: var(--fs-4); }
+.lede { max-width: 78ch; margin-bottom: var(--s-5); color: var(--muted); font-size: var(--fs-4); }
 .writing-grid { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-7); align-items: start; }
 .topics { position: sticky; top: calc(var(--bar-h) + var(--s-5)); }
 .topics-h { margin-bottom: var(--s-2); font-size: var(--fs-3); }

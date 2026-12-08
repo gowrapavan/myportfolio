@@ -77,10 +77,13 @@ export function trimToSentence(text: string): string {
   return end > t.length * 0.4 ? t.slice(0, end + 1).trim() : t;
 }
 
-function originAllowed(req: Request): boolean {
+/** Origins that may call the chat: the production site, Netlify and Vercel deploy URLs, any host listed in ALLOWED_ORIGINS, and localhost. */
+export function originAllowed(req: Request, env: Record<string, string | undefined> = process.env): boolean {
   const origin = req.headers.get('origin');
   if (!origin) return false;
-  const allowed = [SITE_URL, process.env.URL, process.env.DEPLOY_PRIME_URL].filter(Boolean) as string[];
+  const host = (h?: string) => (h ? `https://${h.replace(/^https?:\/\//, '')}` : undefined);
+  const extra = (env.ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean);
+  const allowed = [SITE_URL, env.URL, env.DEPLOY_PRIME_URL, host(env.VERCEL_URL), host(env.VERCEL_BRANCH_URL), host(env.VERCEL_PROJECT_PRODUCTION_URL), ...extra].filter(Boolean) as string[];
   if (allowed.includes(origin)) return true;
   return /^http:\/\/localhost:\d+$/.test(origin) || /^https:\/\/[a-z0-9-]+--[a-z0-9-]+\.netlify\.app$/.test(origin);
 }

@@ -11,7 +11,7 @@ const GROUP_ORDER: ProjectGroup[] = ['Full Stack', 'Frontend', 'AI / Automation'
 function Thumb({ project }: { project: Project }) {
   const [failed, setFailed] = useState(false);
   if (project.image && !failed) {
-    return <img className="pj-thumb" src={project.image} alt="" width={1200} height={600} loading="lazy" decoding="async" onError={() => setFailed(true)} />;
+    return <img className="pj-thumb" src={project.image} alt="" width={1200} height={675} loading="lazy" decoding="async" onError={() => setFailed(true)} />;
   }
   return (
     <div className="pj-thumb pj-tile" aria-hidden="true">
