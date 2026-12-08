@@ -1,11 +1,9 @@
 # Deploy checklist
 
-## First: clean the old files (this is why your Vercel build failed)
-Your build error (`Cannot find module 'react-icons/fa'`, `Property 'logoLink' does not exist`) comes from old files that were left in `src/` when a new version was copied over an old folder: `Navbar.tsx`, `ProjectCard.tsx` and `Sidebar.tsx` from the previous site. This version does not use them, but the build still checks every file in `src/`.
-
-Fix (pick one):
-- **Clean copy (best):** put this version in a new empty folder, then in your repo run `git rm -r .`, copy the new files in, and `git add -A`, `git commit -m "Clean portfolio v24"`, `git push`.
-- **Or in your existing folder:** run `node scripts/clean-stale-src.mjs` (lists old files), then `node scripts/clean-stale-src.mjs --delete`, then commit and push.
+## If the build says "Cannot find module 'react-icons/fa'" or "logoLink does not exist"
+Those errors come from old files (`Hero.tsx`, `Navbar.tsx`, `ProjectCard.tsx`, `Sidebar.tsx` and others) that were left in `src/` when a new version was copied over an old folder. Since v25 the build ignores files that the site does not import, so they no longer stop it. To remove them anyway (recommended, they are dead code):
+- `node scripts/clean-stale-src.mjs` lists them, `node scripts/clean-stale-src.mjs --delete` removes them; then commit and push.
+- If you only want the one-line fix, open `tsconfig.app.json` and replace `"include": ["src"]` with `"files": ["src/main.tsx"]`.
 
 ## Vercel (what your log shows you use)
 1. Import the repo (framework Vite is detected; `vercel.json` sets build command `npm run build`, output `dist`, page routing, security headers and the `/api/chat` function).

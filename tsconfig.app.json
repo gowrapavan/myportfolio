@@ -23,5 +23,6 @@
     "noFallthroughCasesInSwitch": true,
     "noUncheckedSideEffectImports": true
   },
-  "include": ["src"]
+  // Only files reachable from main.tsx are checked, so old files left in src/ from earlier versions cannot break the build.
+  "files": ["src/main.tsx"]
 }
