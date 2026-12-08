@@ -1,0 +1,7 @@
+.c-group { margin-top: var(--s-6); padding-bottom: var(--s-2); border-bottom: 1px solid var(--line-strong); font-size: var(--fs-4); font-weight: 600; color: var(--ink); }
+.c-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-5); padding: var(--s-4) 0; border-bottom: 1px solid var(--line); }
+.c-when { color: var(--muted); font-size: var(--fs-2); }
+.c-title { font-size: var(--fs-3); font-weight: 500; }
+.c-org { color: var(--muted); }
+.c-desc { margin-top: var(--s-2); max-width: 62ch; }
+@media (max-width: 719px) { .c-row { grid-template-columns: minmax(0, 1fr); gap: var(--s-1); } }

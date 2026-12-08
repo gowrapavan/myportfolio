@@ -1,0 +1,18 @@
+.embed { flex: 1; display: flex; flex-direction: column; min-height: 0; height: calc(100dvh - var(--bar-h)); }
+.embed-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); height: 44px; padding-inline: var(--s-4); border-bottom: 1px solid var(--line); background: var(--bg); font-size: var(--fs-2); }
+.embed-title { font-size: var(--fs-3); }
+.embed-body { position: relative; flex: 1; min-height: 0; }
+.embed-body iframe { position: absolute; inset: 0; display: block; width: 100%; height: 100%; border: 0; background: var(--surface); }
+.embed-status { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); margin: 0; }
+.embed-status a { margin-left: var(--s-2); }
+.embed-status { text-align: center; padding: var(--s-4); }
+
+/* Phones and tablets: pin the frame between the top bar and the screen edge, so there is exactly one scroll area (the app's own)
+   and no gap at the bottom when the browser toolbar shows or hides. */
+@media (max-width: 999px) {
+  .embed { position: fixed; z-index: 1; top: var(--bar-h); right: 0; bottom: 0; left: 0; height: auto; }
+  .embed-bar { height: 36px; padding-inline: var(--gutter); }
+  .embed-title { font-size: var(--fs-2); font-weight: 600; }
+  .embed-body { overflow: hidden; }
+  .embed-body iframe { overscroll-behavior: contain; }
+}

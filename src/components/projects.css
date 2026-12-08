@@ -1,0 +1,56 @@
+/* Type filter: one bordered control, not a row of pills. */
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-strong); border-radius: var(--r-2); overflow: hidden; margin-bottom: var(--s-2); max-width: 100%; }
+.seg-btn { min-height: 36px; padding: 0 var(--s-4); border: 0; border-right: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: var(--fs-2); }
+.seg-btn:last-child { border-right: 0; }
+.seg-btn:hover { color: var(--ink); background: var(--bg); }
+.seg-btn[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; }
+.seg-btn:focus-visible { outline-offset: -2px; }
+
+/* Project rows. The title link stretches over the row; the external links sit above it. */
+.pj-list { display: grid; }
+.pj { position: relative; display: grid; grid-template-columns: 264px minmax(0, 1fr); gap: var(--s-5); padding: var(--s-5) 0; border-bottom: 1px solid var(--line); }
+.pj:hover .pj-title { color: var(--accent-ink); }
+.pj-thumb { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--bg); object-fit: cover; object-position: top left; }
+.pj-tile { display: flex; align-items: flex-end; padding: var(--s-3) var(--s-4); }
+.pj-tile span { font-size: var(--fs-4); font-weight: 600; line-height: 1.2; letter-spacing: -0.01em; color: var(--muted); }
+.pj-body { min-width: 0; }
+.pj-title { font-size: var(--fs-5); letter-spacing: -0.01em; }
+.pj-link { text-decoration: none; }
+.pj-link::after { content: ''; position: absolute; inset: 0; }
+.pj-link:focus-visible { outline-offset: 4px; }
+.pj-meta { margin-top: 2px; color: var(--muted); font-size: var(--fs-2); }
+.pj-sum { margin-top: var(--s-2); max-width: 62ch; }
+.pj-tech { margin-top: var(--s-2); color: var(--muted); font-size: var(--fs-2); }
+.pj-links { position: relative; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); margin-top: var(--s-3); font-size: var(--fs-2); }
+.pj-links .link { color: var(--accent-ink); text-decoration: none; }
+.pj-links .link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Covers on the project page: real screenshot, else the system diagram, else a typographic card. */
+.cover { display: block; width: 100%; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--bg); }
+.cover-img { height: auto; aspect-ratio: 2 / 1; object-fit: cover; object-position: top left; }
+.cover-flow, .cover-type { padding: var(--s-5); min-height: 200px; }
+.cover-kicker { color: var(--muted); font-size: var(--fs-2); }
+.flow { margin-top: var(--s-3); display: grid; gap: var(--s-2); }
+.flow li { position: relative; display: flex; align-items: baseline; gap: var(--s-3); font-size: var(--fs-2); line-height: 1.4; }
+.flow li:not(:last-child)::before { content: ''; position: absolute; left: 9px; top: 20px; bottom: -10px; width: 1px; background: var(--line-strong); }
+.flow-n { flex: none; display: grid; place-items: center; width: 19px; height: 19px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface); font-size: var(--fs-1); font-variant-numeric: tabular-nums; }
+.cover-type { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-1); }
+.cover-title { font-size: var(--fs-6); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; max-width: 22ch; }
+.cover-tech { color: var(--muted); font: 400 var(--fs-2) / 1.4 var(--mono); }
+
+@media (max-width: 719px) {
+  .seg { display: flex; flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+  .seg::-webkit-scrollbar { display: none; }
+  .seg-btn { flex: none; white-space: nowrap; }
+  /* Thumbnail beside title and type; summary, stack and links use the full width underneath. */
+  .pj { grid-template-columns: 104px minmax(0, 1fr); grid-template-areas: 'thumb title' 'thumb meta' 'sum sum' 'tech tech' 'links links'; column-gap: var(--s-3); row-gap: 0; padding: var(--s-4) 0; }
+  .pj-body { display: contents; }
+  .pj-thumb { grid-area: thumb; aspect-ratio: 4 / 3; align-self: start; }
+  .pj-tile { padding: var(--s-2); align-items: flex-end; }
+  .pj-tile span { font-size: var(--fs-2); }
+  .pj-title { grid-area: title; align-self: end; font-size: var(--fs-5); font-weight: 600; line-height: 1.2; }
+  .pj-meta { grid-area: meta; align-self: start; }
+  .pj-sum { grid-area: sum; margin-top: var(--s-3); font-size: var(--fs-3); }
+  .pj-tech { grid-area: tech; }
+  .pj-links { grid-area: links; position: relative; margin-top: var(--s-2); }
+}

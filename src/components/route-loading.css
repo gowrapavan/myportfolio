@@ -1,0 +1,4 @@
+/* Progress bar while a lazy route loads: feedback without a spinner or a layout jump. */
+.route-loading { min-height: 60vh; }
+.route-loading::before { content: ''; position: fixed; top: 0; left: 0; height: 2px; width: 40%; z-index: 100; background: var(--accent); animation: route-load 1s ease-in-out infinite; }
+@keyframes route-load { from { transform: translateX(-100%); } to { transform: translateX(250%); } }

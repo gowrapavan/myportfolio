@@ -1,0 +1,106 @@
+/* ==========================================================================
+   DESIGN TOKENS: the rules live here, next to the values.
+
+   COLOUR  Six named colours per theme. Sky blue / navy / slate only.
+     --bg       the frame: top bar, footer, code blocks, quiet fills
+     --surface  the page itself: content, inputs, floating layers
+     --ink      body text and headings (navy, never black)
+     --muted    secondary text (>= 4.5:1 on --bg, --surface and --accent-soft)
+     --line     hairlines between regions
+     --accent   #0284c7 / #0ea5e9: fills, focus rings and graphics.
+                Text and button fills use --accent-ink, the same hue one tone deeper (5.9:1), because
+                #0284c7 on white is only 4.1:1 and fails AA for small text.
+   Derived: --accent-soft (selected row), --line-strong (control borders, 3:1).
+   Status is encoded by SHAPE (filled / half / hollow / dashed), never by a new hue.
+   The one exception is --danger, used only for error text in the chat.
+
+   SPACING  4px base. Use only --s-1 … --s-9. Components pad with --s-2/3/4, sections separate with --s-8.
+
+   TYPE     One family (IBM Plex Sans), weights 400/500/600. Plex Mono is reserved for literal code:
+            repo names, keys, code blocks. Numbers use tabular figures, not mono.
+            Scale: --fs-1 13 · --fs-2 14 · --fs-3 16 · --fs-4 18 · --fs-5 22 · --fs-6 32 · --fs-7 64 (fluid).
+
+   RADII    --r-1 4px  inline atoms: kbd, inline code, small inputs
+            --r-2 8px  anything that holds content: buttons, panes, images, tables
+            --r-3 12px floating layers only: command palette, chat window, mobile sheet
+            Nothing is a pill. The avatar is a rounded square (--r-2).
+
+   SHADOW   One level, --shadow-float, only for layers that float above the page. Everything else uses borders.
+
+   MOTION   Only as a response to a person's action (select, open, close), 120ms. One entrance on the home intro.
+   ========================================================================== */
+
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 100 700; font-display: swap; src: url('/fonts/plex-sans-var.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Sans'; font-style: italic; font-weight: 100 700; font-display: swap; src: url('/fonts/plex-sans-var-italic.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/plex-mono-400.woff2') format('woff2'); }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url('/fonts/plex-mono-500.woff2') format('woff2'); }
+
+:root {
+  color-scheme: light;
+
+  --bg: #f3f6fa;
+  --surface: #ffffff;
+  --ink: #0b1f3a;
+  --muted: #50627a;
+  --line: #d8e1ec;
+  --accent: #0284c7;
+
+  --accent-ink: #0369a1;
+  --accent-soft: #e6f4fb;
+  --line-strong: #74879f;        /* 3.6:1 on --surface: input and button borders */
+  --btn-bg: #0369a1;
+  --btn-fg: #ffffff;
+  --focus: #0284c7;
+  --danger: #9f1239;
+  --danger-soft: #fff1f2;
+  --shadow-float: 0 16px 40px -12px rgb(11 31 58 / 0.30), 0 2px 6px rgb(11 31 58 / 0.08);
+  --scrim: rgb(11 31 58 / 0.38);
+
+  --font: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --fs-1: 0.8125rem; --fs-2: 0.875rem; --fs-3: 1rem; --fs-4: 1.125rem;
+  --fs-5: 1.375rem;  --fs-6: 2rem;     --fs-7: clamp(2.5rem, 1.5rem + 3.6vw, 4rem);
+
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px; --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px;
+  --r-1: 4px; --r-2: 8px; --r-3: 12px;
+
+  --bar-h: 56px;
+  --content-max: 1040px;
+  --gutter: var(--s-4);
+  --dur: 120ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+}
+@media (min-width: 640px)  { :root { --gutter: var(--s-5); } }
+@media (min-width: 1024px) { :root { --gutter: var(--s-6); } }
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg: #080f26;
+  --surface: #0c1735;
+  --ink: #e6edfb;
+  --muted: #9db0d2;
+  --line: #1c2c5c;
+  --accent: #0ea5e9;
+
+  --accent-ink: #7dd3fc;
+  --accent-soft: #12295a;
+  --line-strong: #5a74b8;
+  --btn-bg: #38bdf8;
+  --btn-fg: #04122b;
+  --focus: #38bdf8;
+  --danger: #fda4af;
+  --danger-soft: #3b1230;
+  --shadow-float: 0 16px 40px -12px rgb(0 0 0 / 0.65), 0 0 0 1px #1c2c5c;
+  --scrim: rgb(2 6 20 / 0.62);
+}
+
+/* Phones: one step smaller type and tighter section rhythm. Everything uses these tokens, so nothing else needs to know. */
+@media (max-width: 599px) {
+  :root {
+    --fs-1: 0.75rem; --fs-2: 0.8125rem; --fs-3: 0.9375rem; --fs-4: 1rem;
+    --fs-5: 1.25rem; --fs-6: 1.625rem; --fs-7: clamp(1.75rem, 8.2vw, 2.125rem);
+    --s-7: 40px; --s-8: 48px;
+  }
+}

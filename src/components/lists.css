@@ -1,0 +1,36 @@
+/* Writing index: date | title | topic | length. Rows, not cards. */
+.idx-row { display: grid; grid-template-columns: 112px minmax(0, 1fr) 132px 56px; gap: var(--s-4); align-items: baseline; padding: var(--s-3) 0; border-bottom: 1px solid var(--line); border-radius: 0; text-decoration: none; }
+.idx-row:hover { background: var(--bg); box-shadow: calc(-1 * var(--s-2)) 0 0 var(--bg), var(--s-2) 0 0 var(--bg); }
+.idx-row:hover .idx-title { color: var(--accent-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.idx-date, .idx-cat, .idx-min { color: var(--muted); font-size: var(--fs-2); font-variant-numeric: tabular-nums; }
+.idx-min { text-align: right; }
+.idx-title { font-weight: 500; font-size: var(--fs-3); }
+.idx-excerpt { display: block; margin-top: 2px; color: var(--muted); font-size: var(--fs-2); font-weight: 400; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.idx-row:focus-visible { outline-offset: -2px; }
+@media (max-width: 639px) {
+  .idx-row { grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-1) var(--s-3); }
+  .idx-date { grid-column: 1; grid-row: 2; }
+  .idx-title { grid-column: 1 / -1; grid-row: 1; }
+  .idx-cat { display: none; }
+  .idx-min { grid-column: 2; grid-row: 2; }
+  .idx-excerpt { white-space: normal; }
+}
+
+/* Certificates: a table, because that is what it is. */
+.cert { width: 100%; border-collapse: collapse; font-size: var(--fs-3); }
+.cert caption { text-align: left; }
+.cert th, .cert td { padding: var(--s-2) var(--s-3) var(--s-2) 0; text-align: left; border-bottom: 1px solid var(--line); vertical-align: baseline; }
+.cert tbody th[scope='row'] { font-weight: 500; }
+.cert .cert-kind th { padding-top: var(--s-6); border-bottom-color: var(--line-strong); font-size: var(--fs-4); font-weight: 600; color: var(--ink); }
+.cert .cert-kind th span { margin-left: var(--s-2); color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.cert-issuer { color: var(--muted); width: 28%; font-size: var(--fs-2); }
+.cert-link { text-align: right; white-space: nowrap; padding-right: 0 !important; }
+@media (max-width: 639px) {
+  .cert-issuer { display: block; width: auto; padding-top: 0 !important; border-bottom: 0 !important; }
+  .cert tr.cert-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .cert tr.cert-row > th { grid-column: 1; border-bottom: 0; padding-bottom: 0; }
+  .cert tr.cert-row > .cert-issuer { grid-column: 1; grid-row: 2; padding-bottom: var(--s-2); }
+  .cert tr.cert-row > .cert-link { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .cert tr.cert-row { border-bottom: 1px solid var(--line); }
+  .cert .cert-kind th, .cert .cert-kind { display: block; }
+}

@@ -1,0 +1,30 @@
+.matrix-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: var(--s-6) var(--s-6); align-items: start; }
+.matrix-scroll { min-width: 0; }
+.matrix { width: 100%; border-collapse: collapse; font-size: var(--fs-2); table-layout: fixed; }
+.m-skill { width: 148px; text-align: left; font-weight: 400; padding: 0 var(--s-2) 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.m-col { width: 26px; height: 64px; padding: 0 0 var(--s-2); vertical-align: bottom; color: var(--muted); font-weight: 400; }
+.m-col-text { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-size: var(--fs-1); }
+.m-posts { width: 44px; text-align: right; color: var(--muted); font-weight: 400; padding-right: var(--s-1); font-size: var(--fs-2); }
+thead .m-posts { vertical-align: bottom; padding-bottom: var(--s-2); font-size: var(--fs-1); }
+.m-used { display: none; }
+.only-narrow { display: none; }
+.m-group th { padding: var(--s-4) 0 var(--s-1); text-align: left; font-size: var(--fs-3); font-weight: 600; border-bottom: 1px solid var(--line); }
+tbody tr:not(.m-group) > * { height: 28px; border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent); }
+.m-cell { text-align: center; padding: 0; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
+[data-hot] { background: color-mix(in srgb, var(--accent-soft) 70%, transparent); }
+tbody tr:not(.m-group):hover > * { background: color-mix(in srgb, var(--accent-soft) 70%, transparent); }
+
+/* Below 640px the dot grid is replaced by the same facts as text. */
+@media (max-width: 639px) {
+  .matrix-grid { grid-template-columns: minmax(0, 1fr); }
+  .matrix { table-layout: auto; }
+  .only-wide { display: none; }
+  .m-col, .m-cell, .m-posts { display: none; }
+  .only-narrow { display: inline; }
+  .m-skill { width: 38%; white-space: normal; }
+  .m-used { display: table-cell; color: var(--muted); white-space: normal; }
+  thead .m-used { text-align: left; font-weight: 400; vertical-align: bottom; padding-bottom: var(--s-2); font-size: var(--fs-1); }
+  tbody td.m-used { padding-left: var(--s-2); }
+  tbody tr:not(.m-group) > * { height: auto; min-height: 28px; padding-block: 6px; }
+}

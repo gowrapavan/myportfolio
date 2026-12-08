@@ -1,0 +1,33 @@
+.intro { padding-top: var(--s-7); }
+.intro-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s-7); align-items: center; }
+.intro-name { font-size: var(--fs-7); line-height: 1.05; letter-spacing: -0.025em; font-weight: 600; text-wrap: balance; }
+.intro-role { margin-top: var(--s-3); font-size: var(--fs-5); color: var(--muted); }
+.intro-statement { margin-top: var(--s-5); max-width: 56ch; font-size: var(--fs-4); line-height: 1.65; }
+.intro-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin-top: var(--s-5); }
+.intro-actions .link { font-size: var(--fs-3); }
+.intro-links { display: inline-flex; gap: var(--s-4); }
+.intro-portrait { width: 240px; height: 240px; flex: none; object-fit: cover; border-radius: 50%; background: var(--bg); box-shadow: 0 0 0 1px var(--line); }
+
+.facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-4) var(--s-5); margin-top: var(--s-7); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+.facts dt { color: var(--muted); font-size: var(--fs-2); }
+.facts dd { margin-top: 2px; }
+.facts dd { margin-top: 2px; font-size: var(--fs-3); }
+
+/* The only entrance on the site: five steps, 360ms each, once on load. */
+.enter { animation: enter 360ms var(--ease) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+
+@media (max-width: 899px) {
+  .intro { padding-top: var(--s-5); }
+  .intro-grid { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); }
+  .intro-portrait { order: -1; width: 88px; height: 88px; }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: var(--s-6); }
+}
+@media (max-width: 599px) {
+  .intro-role { margin-top: var(--s-2); }
+  .intro-statement { margin-top: var(--s-4); line-height: 1.6; }
+  .intro-actions { gap: var(--s-2) var(--s-4); }
+  .intro-actions .btn { min-height: 40px; }
+  .intro-links { flex-basis: 100%; }
+  .facts { gap: var(--s-3) var(--s-4); }
+}

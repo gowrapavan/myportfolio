@@ -1,0 +1,38 @@
+name: Dev Logger
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**/*.md', 'public/sitemap.xml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dev-logger
+  cancel-in-progress: false
+
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the push range may span several commits
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # No npm install needed: the script uses only Node built-ins. The diff is read by the
+      # script itself from git, never passed through environment variables or step outputs.
+      - name: Generate and store dev log
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+        run: node scripts/generate-log.mjs

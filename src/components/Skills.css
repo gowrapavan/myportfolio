@@ -1,0 +1,9 @@
+.skill-rows { border-top: 0; }
+.skill-row { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: var(--s-4); padding: var(--s-3) 0; border-bottom: 1px solid var(--line); }
+.skill-row dt { font-weight: 600; font-size: var(--fs-3); }
+.skill-row dd { font-size: var(--fs-3); line-height: 1.6; }
+@media (max-width: 639px) {
+  .skill-row { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  /* The area name is a small muted label; the tools beneath it are the content. */
+  .skill-row dt { font-size: var(--fs-2); font-weight: 500; color: var(--muted); }
+}

@@ -1,0 +1,23 @@
+/* Certificates: same card language as Career and Skills (sky-blue accent, 18px radius), both themes. */
+.certs { background-color: var(--b-f9fafb, #f9fafb); padding: var(--section-y) 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: var(--t-1f2937, #1f2937); }
+.certs-inner { max-width: var(--shell-max); margin: 0 auto; padding: 0 var(--shell-gutter); box-sizing: border-box; }
+.certs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.cert-card {
+  display: flex; flex-direction: column; padding: clamp(18px, 2vw, 26px);
+  background: var(--b-ffffff, #fff); border: 1px solid var(--l-e2e8f0, #e2e8f0); border-radius: 18px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.cert-card:hover { border-color: #0ea5e9; transform: translateY(-2px); }
+.cert-issuer { margin: 0 0 6px; font-size: 0.82rem; font-weight: 600; color: var(--t-0284c7, #0284c7); }
+.cert-title { margin: 0; font-size: 1.05rem; font-weight: 700; line-height: 1.3; letter-spacing: -0.01em; color: var(--t-0f172a, #0f172a); }
+.cert-desc { margin: 10px 0 18px; flex: 1; font-size: 0.9rem; line-height: 1.6; color: var(--t-475569, #475569); }
+.cert-link {
+  display: inline-flex; align-items: center; gap: 6px; align-self: flex-start; padding: 7px 14px; border-radius: 999px;
+  border: 1px solid var(--l-bae6fd, #bae6fd); color: var(--t-0284c7, #0284c7); font-size: 0.85rem; font-weight: 600; text-decoration: none;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.cert-link:hover { background: var(--b-e0f2fe, #e0f2fe); border-color: #0ea5e9; }
+@media (max-width: 980px) { .certs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .certs-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+@media (prefers-reduced-motion: reduce) { .cert-card, .cert-link { transition: none; } .cert-card:hover { transform: none; } }

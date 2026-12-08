@@ -1,0 +1,57 @@
+/* Segmented filter: one bordered control, not a row of pills. */
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-strong); border-radius: var(--r-2); overflow: hidden; margin-bottom: var(--s-4); max-width: 100%; }
+.seg-btn { min-height: 32px; padding: 0 var(--s-3); border: 0; border-right: 1px solid var(--line); background: var(--surface); color: var(--muted); font-size: var(--fs-2); }
+.seg-btn:last-child { border-right: 0; }
+.seg-btn:hover { color: var(--ink); background: var(--bg); }
+.seg-btn[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent-ink); font-weight: 500; }
+.seg-n { margin-left: 2px; font-variant-numeric: tabular-nums; }
+.seg-btn:focus-visible { outline-offset: -2px; }
+
+/* The workspace itself: fixed height so switching projects never moves anything below it. */
+.ws { display: grid; grid-template-columns: minmax(280px, 340px) minmax(0, 1fr); height: 588px; border: 1px solid var(--line); border-radius: var(--r-2); overflow: hidden; background: var(--surface); }
+.ws-list { overflow-y: auto; border-right: 1px solid var(--line); background: var(--bg); }
+.ws-row { display: flex; align-items: center; gap: var(--s-3); min-height: 56px; padding: var(--s-2) var(--s-3); border-bottom: 1px solid var(--line); text-decoration: none; }
+.ws-row:hover { background: var(--surface); }
+.ws-row[aria-current='true'] { background: var(--accent-soft); color: var(--accent-ink); }
+.ws-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ws-title { font-size: var(--fs-3); font-weight: 500; line-height: 1.35; }
+.ws-meta { display: flex; flex-wrap: wrap; gap: 0 var(--s-3); margin-top: 2px; color: var(--muted); font-size: var(--fs-1); }
+.ws-row[aria-current='true'] .ws-meta { color: var(--accent-ink); }
+.ws-sum { display: none; margin-top: 2px; color: var(--muted); font-size: var(--fs-2); line-height: 1.45; }
+.ws-row[aria-current='true'] .ws-row:focus-visible { outline-offset: -2px; border-radius: 0; }
+
+.pv { padding: var(--s-5); overflow-y: auto; animation: pv-in var(--dur) var(--ease); }
+@keyframes pv-in { from { opacity: 0; } }
+.pv-title { margin-top: var(--s-4); font-size: var(--fs-5); }
+.pv-sum { margin-top: var(--s-2); max-width: 62ch; color: var(--muted); }
+.props { margin-top: var(--s-4); border-top: 1px solid var(--line); }
+.props > div { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: var(--s-3); padding: var(--s-2) 0; border-bottom: 1px solid var(--line); font-size: var(--fs-2); }
+.props dt { color: var(--muted); }
+.props dd { display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
+.pv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); margin-top: var(--s-4); }
+.ws-hint { margin-top: var(--s-3); color: var(--muted); font-size: var(--fs-2); }
+
+/* Covers: real screenshot, else the system diagram, else a typographic card. */
+.cover { display: block; width: 100%; height: 216px; border: 1px solid var(--line); border-radius: var(--r-2); background: var(--bg); }
+.cover-img { object-fit: cover; object-position: top left; }
+.cover-flow, .cover-type { padding: var(--s-4) var(--s-5); overflow: hidden; }
+.cover-kicker { color: var(--muted); font-size: var(--fs-2); }
+.flow { margin-top: var(--s-3); display: grid; gap: var(--s-2); }
+.flow li { position: relative; display: flex; align-items: baseline; gap: var(--s-3); font-size: var(--fs-2); line-height: 1.4; }
+.flow li:not(:last-child)::before { content: ''; position: absolute; left: 9px; top: 20px; bottom: -10px; width: 1px; background: var(--line-strong); }
+.flow-n { flex: none; display: grid; place-items: center; width: 19px; height: 19px; border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface); font-size: var(--fs-1); font-variant-numeric: tabular-nums; }
+.cover-type { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s-1); }
+.cover-title { font-size: var(--fs-6); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em; max-width: 22ch; }
+.cover-tech { color: var(--muted); font: 400 var(--fs-2) / 1.4 var(--mono); }
+
+@media (max-width: 899px) {
+  .seg { display: flex; flex-wrap: nowrap; overflow-x: auto; width: 100%; }
+  .seg-btn { flex: none; white-space: nowrap; }
+  .ws { display: block; height: auto; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none; overflow: visible; }
+  .ws-list { overflow: visible; border: 0; background: none; }
+  .ws-row { align-items: flex-start; padding: var(--s-3) 0; min-height: 56px; }
+  .ws-row:hover { background: none; }
+  .ws-sum { display: block; }
+    .cover { height: auto; min-height: 200px; }
+  .cover-img { height: auto; aspect-ratio: 2 / 1; }
+}
