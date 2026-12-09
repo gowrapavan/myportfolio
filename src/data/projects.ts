@@ -143,6 +143,7 @@ export const projects: Project[] = [
     ],
     tech: ['REST API', 'TMDB proxy', 'Caching', 'Token auth', 'OpenAPI', 'Render'],
     link: 'https://gowra-api.onrender.com/docs',
+    image: '/projects/gowra-api.webp',
   },
   {
     id: 3,
