@@ -28,7 +28,7 @@
  "src/components/projects.css",
  "src/components/route-loading.css",
  "src/components/shell.css",
- "src/components/skills.css",
+ "src/components/skill-list.css",
  "src/data/certificates.ts",
  "src/data/posts.ts",
  "src/data/profile.ts",

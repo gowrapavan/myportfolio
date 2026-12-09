@@ -95,7 +95,7 @@ export const projects: Project[] = [
     tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase (PostgreSQL)', 'Razorpay', 'Resend', 'Playwright'],
     link: 'https://flowerstoreguntur.netlify.app/',
     github: 'https://github.com/gowrapavan/get-flowers-daily',
-    image: '/projects/getflowersdaily.webp',
+    image: '/projects/getflowersdaily-cover.webp',
   },
   {
     id: 2,

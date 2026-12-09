@@ -1,20 +1,22 @@
-# portfolio-v25: the build now ignores old leftover files
+# portfolio-v26: fixes "Could not resolve ./skills.css" on Vercel
 
-Your new Vercel log shows v24 was deployed (api/chat.js was written) but the old files are still in your repo: Hero.tsx, Navbar.tsx, ProjectCard.tsx and Sidebar.tsx. They are not used by the site, but `tsc -b` checked every file in `src/`, so they stopped the build again.
+## What went wrong
+Your new Vercel log gets past the old-files problem and fails with: Could not resolve "./skills.css" from src/components/Skills.tsx.
+Cause: your repo has an old file named `Skills.css` (capital S) from the previous site. Windows treats `Skills.css` and `skills.css` as the same file, so when v24/v25 was copied over your folder, Git kept the old capital-S name. Vercel runs on Linux, where `Skills.css` and `skills.css` are different files, so it could not find `skills.css`.
+The same thing happens with the project image: your repo has `GetFlowersDaily.webp` but the code asked for `getflowersdaily.webp`, so the GetFlowersDaily picture would have been missing after deploy.
 
 ## Fix
-`tsconfig.app.json` now checks only the files the site actually imports (starting from `src/main.tsx`) instead of everything in `src/`. Old files lying around can no longer break the build or end up in the site.
+I gave the two files new names that cannot collide with anything old:
+- `src/components/skills.css` is now `src/components/skill-list.css`
+- `public/projects/getflowersdaily.webp` is now `public/projects/getflowersdaily-cover.webp`
+I checked every file in v26 against every file in your uploaded zip: these were the only two names that differed only by letter case.
 
-If you do not want to upload the whole zip, make just this one change in your repo, in `tsconfig.app.json`:
-replace `"include": ["src"]` with `"files": ["src/main.tsx"]`, then commit and push.
+## How to deploy it
+Copy v26 over your folder (overwrite), then `git add -A`, `git commit -m "v26"`, `git push`. In `git status` you should see the two new files. The old `Skills.css` and `GetFlowersDaily.webp` can stay, they are not used.
 
-## Proof
-I copied all 37 leftover files from your uploaded zip into a copy of v25, then ran `npm run build` and the tests: the build passes and 34 of 34 tests pass. The same copy with the old setting failed with your exact errors. v25 also passes type-check, lint, build and tests from a fresh unzip.
+## Also changed
+`scripts/clean-stale-src.mjs` no longer deletes a file whose name differs from a current file only by letter case (it warns instead), because on Windows that would delete the real file. This matters if you ran it with `--delete` before: if `src/components/Skills.css` was removed, v26 is not affected since it uses the new name.
 
-## Still recommended
-Delete the old files from your repo to keep it tidy: `node scripts/clean-stale-src.mjs --delete`, then commit. Not required any more.
-
-## Reminder for Vercel
-Add `GROQ_API_KEY`, optionally `GEMINI_API_KEY`, `SUPABASE_URL` and `SUPABASE_ANON_KEY` in Project > Settings > Environment Variables, then redeploy. See DEPLOY.md.
-
-Files touched: tsconfig.app.json, DEPLOY.md, NOTE.md.
+## Checks
+tsc, eslint, 34 of 34 tests and the build pass from a fresh unzip, also with all of your old leftover files added.
+Files touched: src/components/Skills.tsx, src/components/skill-list.css (renamed), src/data/projects.ts, public/projects/getflowersdaily-cover.webp (renamed), scripts/clean-stale-src.mjs, scripts/src-manifest.json, NOTE.md.

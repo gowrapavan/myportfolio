@@ -1,6 +1,6 @@
 import { profile } from '../data/profile';
 import { dedupeGroups } from '../lib/skills';
-import './skills.css';
+import './skill-list.css';
 
 type Key = keyof typeof profile.skills;
 const ORDER: { key: Key; title: string; extra?: Key }[] = [
