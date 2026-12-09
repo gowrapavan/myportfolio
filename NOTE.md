@@ -1,22 +1,17 @@
-# portfolio-v26: fixes "Could not resolve ./skills.css" on Vercel
+# portfolio-v27: fixes the AI Twin 403 on Vercel
 
-## What went wrong
-Your new Vercel log gets past the old-files problem and fails with: Could not resolve "./skills.css" from src/components/Skills.tsx.
-Cause: your repo has an old file named `Skills.css` (capital S) from the previous site. Windows treats `Skills.css` and `skills.css` as the same file, so when v24/v25 was copied over your folder, Git kept the old capital-S name. Vercel runs on Linux, where `Skills.css` and `skills.css` are different files, so it could not find `skills.css`.
-The same thing happens with the project image: your repo has `GetFlowersDaily.webp` but the code asked for `getflowersdaily.webp`, so the GetFlowersDaily picture would have been missing after deploy.
+Your site is live at gowrapavan.vercel.app, and the chat request `POST /api/chat` returned 403. The 403 is the chat's own origin check: it only accepted a fixed list of addresses (the Netlify site, Vercel's automatic deployment addresses, and anything in ALLOWED_ORIGINS). Your address gowrapavan.vercel.app is a custom name on your project, so it was not on the list.
 
 ## Fix
-I gave the two files new names that cannot collide with anything old:
-- `src/components/skills.css` is now `src/components/skill-list.css`
-- `public/projects/getflowersdaily.webp` is now `public/projects/getflowersdaily-cover.webp`
-I checked every file in v26 against every file in your uploaded zip: these were the only two names that differed only by letter case.
+- The chat now also accepts requests from the same site that receives them: if the page was served from gowrapavan.vercel.app, a chat request with the origin https://gowrapavan.vercel.app is allowed, on any domain, with no setup. A page on another site still gets 403 (its origin would be the other site). Tested with your domain: your origin passes, https://evil.example is blocked.
+- When a request is blocked, the Vercel runtime log now says which origin and host, so it is easy to see why.
 
-## How to deploy it
-Copy v26 over your folder (overwrite), then `git add -A`, `git commit -m "v26"`, `git push`. In `git status` you should see the two new files. The old `Skills.css` and `GetFlowersDaily.webp` can stay, they are not used.
-
-## Also changed
-`scripts/clean-stale-src.mjs` no longer deletes a file whose name differs from a current file only by letter case (it warns instead), because on Windows that would delete the real file. This matters if you ran it with `--delete` before: if `src/components/Skills.css` was removed, v26 is not affected since it uses the new name.
+## What to do
+1. Copy v27 over your folder, then `git add -A`, `git commit -m "v27"`, `git push`. If you only want the minimal change, `netlify/functions/chat.mts` is the only source file that changed (plus the generated `api/chat.js`, rebuilt by `npm run build`).
+2. In Vercel, Project > Settings > Environment Variables, make sure `GROQ_API_KEY` is set (and optionally `GEMINI_API_KEY`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`), then redeploy. Without a key the chat still shows "unavailable" (the function answers 503 and logs "neither GROQ_API_KEY nor GEMINI_API_KEY is configured").
+3. Try the AI Twin again. If it fails, open Vercel > Logs, filter /api/chat and send me the lines starting with `chat:`.
 
 ## Checks
-tsc, eslint, 34 of 34 tests and the build pass from a fresh unzip, also with all of your old leftover files added.
-Files touched: src/components/Skills.tsx, src/components/skill-list.css (renamed), src/data/projects.ts, public/projects/getflowersdaily-cover.webp (renamed), scripts/clean-stale-src.mjs, scripts/src-manifest.json, NOTE.md.
+tsc, function type-check, eslint, 35 of 35 tests and the build pass. The bundled Vercel function was run locally with your domain.
+
+Files touched: netlify/functions/chat.mts, api/chat.js (generated), tests/chat.test.mts, NOTE.md.

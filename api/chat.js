@@ -1590,6 +1590,12 @@ function originAllowed(req, env = process.env) {
   const extra = (env.ALLOWED_ORIGINS ?? "").split(",").map((s) => s.trim().replace(/\/$/, "")).filter(Boolean);
   const allowed = [SITE_URL, env.URL, env.DEPLOY_PRIME_URL, host(env.VERCEL_URL), host(env.VERCEL_BRANCH_URL), host(env.VERCEL_PROJECT_PRODUCTION_URL), ...extra].filter(Boolean);
   if (allowed.includes(origin)) return true;
+  try {
+    const o = new URL(origin);
+    const reqHost = (req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? new URL(req.url).host).split(",")[0].trim().toLowerCase();
+    if (o.host.toLowerCase() === reqHost && (o.protocol === "https:" || /^localhost(:\d+)?$/.test(o.host))) return true;
+  } catch {
+  }
   return /^http:\/\/localhost:\d+$/.test(origin) || /^https:\/\/[a-z0-9-]+--[a-z0-9-]+\.netlify\.app$/.test(origin);
 }
 async function recentLogs() {
@@ -1856,7 +1862,10 @@ The best way to start is to email him: ${profile.email}.`;
 }
 var chat_default = async (req, context) => {
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
-  if (!originAllowed(req)) return json({ error: "forbidden" }, 403);
+  if (!originAllowed(req)) {
+    console.error(`chat: blocked origin ${req.headers.get("origin") ?? "(none)"} for host ${req.headers.get("x-forwarded-host") ?? req.headers.get("host") ?? "(unknown)"}; add it to ALLOWED_ORIGINS if it is yours`);
+    return json({ error: "forbidden" }, 403);
+  }
   if (!(req.headers.get("content-type") ?? "").includes("application/json")) return json({ error: "unsupported_media_type" }, 415);
   const key = cleanKey(process.env.GROQ_API_KEY);
   const geminiKey = cleanKey(process.env.GEMINI_API_KEY);

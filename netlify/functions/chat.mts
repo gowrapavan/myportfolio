@@ -77,7 +77,7 @@ export function trimToSentence(text: string): string {
   return end > t.length * 0.4 ? t.slice(0, end + 1).trim() : t;
 }
 
-/** Origins that may call the chat: the production site, Netlify and Vercel deploy URLs, any host listed in ALLOWED_ORIGINS, and localhost. */
+/** Origins that may call the chat: the site's own host (same-origin), the production site, Netlify and Vercel deploy URLs, hosts listed in ALLOWED_ORIGINS, and localhost. */
 export function originAllowed(req: Request, env: Record<string, string | undefined> = process.env): boolean {
   const origin = req.headers.get('origin');
   if (!origin) return false;
@@ -85,6 +85,13 @@ export function originAllowed(req: Request, env: Record<string, string | undefin
   const extra = (env.ALLOWED_ORIGINS ?? '').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean);
   const allowed = [SITE_URL, env.URL, env.DEPLOY_PRIME_URL, host(env.VERCEL_URL), host(env.VERCEL_BRANCH_URL), host(env.VERCEL_PROJECT_PRODUCTION_URL), ...extra].filter(Boolean) as string[];
   if (allowed.includes(origin)) return true;
+  // Same-origin: the page that sent the request was served from the very host that is receiving it (any domain, no configuration).
+  // A browser on another site cannot fake this, because its Origin would be that other site.
+  try {
+    const o = new URL(origin);
+    const reqHost = (req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? new URL(req.url).host).split(',')[0].trim().toLowerCase();
+    if (o.host.toLowerCase() === reqHost && (o.protocol === 'https:' || /^localhost(:\d+)?$/.test(o.host))) return true;
+  } catch { /* malformed Origin: fall through */ }
   return /^http:\/\/localhost:\d+$/.test(origin) || /^https:\/\/[a-z0-9-]+--[a-z0-9-]+\.netlify\.app$/.test(origin);
 }
 
@@ -364,7 +371,10 @@ export function fallbackAnswer(question: string): string | null {
 
 export default async (req: Request, context: Context) => {
   if (req.method !== 'POST') return json({ error: 'method_not_allowed' }, 405, { Allow: 'POST' });
-  if (!originAllowed(req)) return json({ error: 'forbidden' }, 403);
+  if (!originAllowed(req)) {
+    console.error(`chat: blocked origin ${req.headers.get('origin') ?? '(none)'} for host ${req.headers.get('x-forwarded-host') ?? req.headers.get('host') ?? '(unknown)'}; add it to ALLOWED_ORIGINS if it is yours`);
+    return json({ error: 'forbidden' }, 403);
+  }
   if (!(req.headers.get('content-type') ?? '').includes('application/json')) return json({ error: 'unsupported_media_type' }, 415);
 
   const key = cleanKey(process.env.GROQ_API_KEY);

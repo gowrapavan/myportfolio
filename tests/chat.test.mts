@@ -204,3 +204,11 @@ test('originAllowed accepts Vercel deploy hosts and ALLOWED_ORIGINS, and rejects
   assert.equal(originAllowed(req('https://evil.example'), env), false);
   assert.equal(originAllowed(req(), env), false);
 });
+
+test('originAllowed accepts a page served from the same host that receives the request (any domain)', () => {
+  const mk = (url: string, origin: string, host?: string) => new Request(url, { method: 'POST', headers: { origin, ...(host ? { 'x-forwarded-host': host } : {}) } });
+  assert.equal(originAllowed(mk('https://gowrapavan.vercel.app/api/chat', 'https://gowrapavan.vercel.app'), {}), true);
+  assert.equal(originAllowed(mk('http://internal/api/chat', 'https://my-domain.dev', 'my-domain.dev'), {}), true);
+  assert.equal(originAllowed(mk('https://gowrapavan.vercel.app/api/chat', 'https://evil.example'), {}), false);
+  assert.equal(originAllowed(mk('https://gowrapavan.vercel.app/api/chat', 'http://gowrapavan.vercel.app'), {}), false); // plain http origin for an https host
+});
