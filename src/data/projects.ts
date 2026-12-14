@@ -1,4 +1,5 @@
 import { profile } from './profile';
+import { orient, siteHost } from '../lib/hosts';
 
 export type ProjectGroup = 'Full Stack' | 'Frontend' | 'AI / Automation' | 'Data' | 'E-commerce';
 
@@ -19,6 +20,8 @@ export interface Project {
   status?: ProjectStatus;
   featured?: boolean;
   link?: string;
+  /** The Vercel copy of `link`. The two swap places when the portfolio is opened on Vercel. */
+  mirror?: string;
   github?: string;
   /** Additional repositories that belong to this project, with their role. */
   relatedRepos?: { label: string; url: string }[];
@@ -36,7 +39,7 @@ export interface Project {
  * Every URL below was checked (live site fetched or repository cloned) in the Nov 2026 audit.
  * Do not add a project here until its live URL / repo has been verified.
  */
-export const projects: Project[] = [
+const registry: Project[] = [
   {
     id: 1,
     slug: 'goal4u',
@@ -61,6 +64,7 @@ export const projects: Project[] = [
     ],
     tech: ['React', 'TypeScript', 'Vite', 'Express', 'Netlify Functions', 'Tailwind CSS'],
     link: 'https://goal4u.netlify.app/',
+    mirror: 'https://goal4u.vercel.app/',
     github: 'https://github.com/gowrapavan/goal4u',
     relatedRepos: [{ label: 'Data pipeline (goal4u-data)', url: 'https://github.com/gowrapavan/goal4u-data' }],
     image: '/projects/goal4u.webp',
@@ -94,6 +98,7 @@ export const projects: Project[] = [
     ],
     tech: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Supabase (PostgreSQL)', 'Razorpay', 'Resend', 'Playwright'],
     link: 'https://flowerstoreguntur.netlify.app/',
+    mirror: 'https://flowerstoreguntur.vercel.app/',
     github: 'https://github.com/gowrapavan/get-flowers-daily',
     image: '/projects/getflowersdaily-cover.webp',
   },
@@ -224,6 +229,7 @@ export const projects: Project[] = [
       'E-commerce platform for traditional Andhra pickles and snacks, built in collaboration with Ch. Mohith Sankar. Uses a three-role access model for customers, admins and delivery staff.',
     tech: ['Next.js', 'Supabase', 'Zustand', 'Tailwind CSS'],
     link: 'https://pnppickles.netlify.app/',
+    mirror: 'https://pnppickles.vercel.app/',
     image: '/projects/pnp-ecommerce.webp',
   },
   {
@@ -246,6 +252,7 @@ export const projects: Project[] = [
     ],
     tech: ['React', 'TMDb API', 'Vite', 'PWA'],
     link: 'https://ziloplay.netlify.app',
+    mirror: 'https://ziloplay.vercel.app',
     github: 'https://github.com/gowrapavan/ziloplay',
     image: '/projects/ziloplay.webp',
   },
@@ -264,6 +271,8 @@ export const projects: Project[] = [
     image: '/projects/hand-gesture-recognition.webp',
   },
 ];
+
+export const projects: Project[] = registry.map((p) => orient(p, siteHost()));
 
 export const featuredProjects = projects.filter((p) => p.featured);
 

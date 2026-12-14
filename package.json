@@ -9,7 +9,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "tsx --test tests/*.test.mts tests/*.test.mjs",
-    "typecheck:functions": "tsc -p netlify/functions/tsconfig.json"
+    "typecheck:functions": "tsc -p netlify/functions/tsconfig.json",
+    "check:links": "tsx scripts/check-links.mts"
   },
   "dependencies": {
     "github-slugger": "^2.0.0",

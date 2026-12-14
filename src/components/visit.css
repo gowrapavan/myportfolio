@@ -1,0 +1,7 @@
+/* "Did it open? Do you like it?" card, bottom left so it never covers the chat button. */
+.vf { position: fixed; z-index: 55; left: var(--s-4); bottom: var(--s-4); width: min(340px, calc(100vw - 2 * var(--s-4))); padding: var(--s-4) var(--s-5) var(--s-4) var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--r-3); background: var(--surface); box-shadow: var(--shadow-float); }
+.vf-close { position: absolute; top: var(--s-1); right: var(--s-1); width: 32px; height: 32px; }
+.vf-title { font-weight: 600; }
+.vf-text { margin-top: var(--s-1); color: var(--muted); font-size: var(--fs-2); }
+.vf-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-3); }
+@media (max-width: 639px) { .vf { bottom: calc(var(--s-4) + 56px); left: var(--s-3); width: calc(100vw - 2 * var(--s-3)); } }

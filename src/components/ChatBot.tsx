@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef, type ReactNode } from 'react';
 import { Sparkles, Send, X, RotateCcw, Maximize2, Minimize2 } from 'lucide-react';
 import './chat.css';
+import { orientText, siteHost } from '../lib/hosts';
+import { projects } from '../data/projects';
 
 type Msg = { role: 'user' | 'assistant'; content: string };
 
@@ -9,6 +11,8 @@ const GREETING: Msg = {
   content: "Hi! I'm Pavan's AI twin. Ask me about his projects, skills, writing or recent development activity.",
 };
 const MAX_INPUT = 500;
+/** Site names that exist on both hosts: the projects with a mirror, plus this portfolio. */
+const SITE_NAMES = ['gowrapavan', ...projects.flatMap((p) => (p.mirror ? [new URL(p.mirror).hostname.split('.')[0]] : []))];
 const STARTERS = ['What has Pavan built?', 'Is he available for freelance work?', 'How does he work with clients?', 'What is he like to work with?'];
 
 
@@ -150,8 +154,9 @@ const ChatBot = () => {
       } else if (!res.ok || typeof data.reply !== 'string') {
         setError({ text: 'The AI Twin is unavailable right now. Please try again in a moment.', retryable: true });
       } else {
-        if (isLong(data.reply)) grow();
-        simulateTyping(data.reply);
+        const reply = orientText(data.reply, siteHost(), SITE_NAMES);
+        if (isLong(reply)) grow();
+        simulateTyping(reply);
       }
     } catch {
       setError({ text: 'Network problem. Check your connection and retry.', retryable: true });

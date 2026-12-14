@@ -3,6 +3,7 @@ import { Routes, Route } from 'react-router-dom';
 import Shell from './components/Shell';
 import CommandPalette from './components/CommandPalette';
 import ScrollToTop from './components/ScrollToTop';
+import VisitFeedback from './components/VisitFeedback';
 import Home from './pages/Home';
 import './components/route-loading.css';
 
@@ -49,6 +50,7 @@ export default function App() {
         </Suspense>
       </Shell>
       <CommandPalette />
+      <VisitFeedback />
       <Suspense fallback={null}><ChatBot /></Suspense>
     </>
   );

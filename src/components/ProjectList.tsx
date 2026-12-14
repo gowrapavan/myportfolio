@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { Project, ProjectGroup } from '../data/projects';
 import { STATUS_LABEL } from './projectMeta';
 import { ExtLink } from './ExtLink';
+import LiveSiteLink from './LiveSiteLink';
 import './projects.css';
 
 const GROUP_ORDER: ProjectGroup[] = ['Full Stack', 'Frontend', 'AI / Automation', 'Data', 'E-commerce'];
@@ -52,7 +53,7 @@ export default function ProjectList({ projects, filter = false }: Props) {
               {p.tech.length > 0 && <p className="pj-tech">{p.tech.slice(0, 5).join(', ')}</p>}
               {(p.link || p.github) && (
                 <p className="pj-links">
-                  {p.link && <ExtLink href={p.link}>Live site</ExtLink>}
+                  {p.link && <LiveSiteLink title={p.title} link={p.link} mirror={p.mirror}>Live site</LiveSiteLink>}
                   {p.github && <ExtLink href={p.github}>Source</ExtLink>}
                 </p>
               )}

@@ -16,3 +16,9 @@
   .embed-body { overflow: hidden; }
   .embed-body iframe { overscroll-behavior: contain; }
 }
+
+.embed-links { display: flex; flex: none; gap: var(--s-4); white-space: nowrap; }
+.embed-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.embed-status a { margin-left: var(--s-2); }
+
+@media (max-width: 599px) { .hide-sm { display: none; } .embed-bar { gap: var(--s-3); } }

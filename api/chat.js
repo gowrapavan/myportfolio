@@ -163,6 +163,7 @@ var projects = [
     ],
     tech: ["React", "TypeScript", "Vite", "Express", "Netlify Functions", "Tailwind CSS"],
     link: "https://goal4u.netlify.app/",
+    mirror: "https://goal4u.vercel.app/",
     github: "https://github.com/gowrapavan/goal4u",
     relatedRepos: [{ label: "Data pipeline (goal4u-data)", url: "https://github.com/gowrapavan/goal4u-data" }],
     image: "/projects/goal4u.webp"
@@ -195,6 +196,7 @@ var projects = [
     ],
     tech: ["Next.js 16", "React 19", "TypeScript", "Tailwind CSS", "Supabase (PostgreSQL)", "Razorpay", "Resend", "Playwright"],
     link: "https://flowerstoreguntur.netlify.app/",
+    mirror: "https://flowerstoreguntur.vercel.app/",
     github: "https://github.com/gowrapavan/get-flowers-daily",
     image: "/projects/getflowersdaily-cover.webp"
   },
@@ -318,6 +320,7 @@ var projects = [
     description: "E-commerce platform for traditional Andhra pickles and snacks, built in collaboration with Ch. Mohith Sankar. Uses a three-role access model for customers, admins and delivery staff.",
     tech: ["Next.js", "Supabase", "Zustand", "Tailwind CSS"],
     link: "https://pnppickles.netlify.app/",
+    mirror: "https://pnppickles.vercel.app/",
     image: "/projects/pnp-ecommerce.webp"
   },
   {
@@ -339,6 +342,7 @@ var projects = [
     ],
     tech: ["React", "TMDb API", "Vite", "PWA"],
     link: "https://ziloplay.netlify.app",
+    mirror: "https://ziloplay.vercel.app",
     github: "https://github.com/gowrapavan/ziloplay",
     image: "/projects/ziloplay.webp"
   },
@@ -362,7 +366,7 @@ var projectsContext = () => projects.map((p) => {
     `- ${p.title}${p.status ? ` [${p.status}]` : ""}: ${p.description}`,
     p.highlights?.length ? `  Details: ${p.highlights.slice(0, 3).map((h) => h.length > 150 ? `${h.slice(0, 147)}...` : h).join("; ")}` : "",
     `  Tech: ${p.tech.join(", ")}`,
-    p.link ? `  Live: ${p.link.startsWith("/") ? profile.links.portfolio + p.link : p.link}` : "",
+    p.link ? `  Live: ${p.link.startsWith("/") ? profile.links.portfolio + p.link : p.link}${p.mirror ? ` (also on ${p.mirror})` : ""}` : "",
     p.github ? `  Code: ${p.github}` : "",
     ...(p.relatedRepos ?? []).map((r) => `  Related: ${r.label} ${r.url}`)
   ];

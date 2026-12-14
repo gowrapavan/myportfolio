@@ -4,6 +4,7 @@ import { profile, SITE_URL } from '../data/profile';
 import SEO from '../components/SEO';
 import ProjectCover from '../components/ProjectCover';
 import { ExtLink } from '../components/ExtLink';
+import LiveSiteLink from '../components/LiveSiteLink';
 import { STATUS_LABEL } from '../components/projectMeta';
 import '../components/projects.css';
 import './detail.css';
@@ -60,7 +61,7 @@ export default function ProjectDetail() {
 
       {(project.link || project.github || project.relatedRepos?.length) && (
         <p className="detail-actions">
-          {project.link && <a className="btn btn-primary" href={project.link} target="_blank" rel="noopener noreferrer">Visit live site<span className="sr-only"> (opens in a new tab)</span></a>}
+          {project.link && <LiveSiteLink variant="button" title={project.title} link={project.link} mirror={project.mirror}>Visit live site</LiveSiteLink>}
           {project.github && <a className="btn btn-quiet" href={project.github} target="_blank" rel="noopener noreferrer">View source<span className="sr-only"> (opens in a new tab)</span></a>}
           {project.relatedRepos?.map((r) => <ExtLink key={r.url} href={r.url}>{r.label}</ExtLink>)}
         </p>

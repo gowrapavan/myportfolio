@@ -6,6 +6,7 @@ import { profile } from '../src/data/profile';
 import { norm, projectsUsing, postsTagged, dedupeGroups } from '../src/lib/skills';
 import { headingsOf, dateParts, byYear, topicCounts } from '../src/lib/posts';
 import { search, score, type PaletteItem } from '../src/lib/palette';
+import { hostLabel, liveOptions, orient, orientText, shouldAsk } from '../src/lib/hosts';
 
 test('norm drops notes and versions', () => {
   assert.equal(norm('Next.js 14'), 'next.js');
@@ -64,4 +65,41 @@ test('palette ranks prefix over substring and groups results', () => {
   assert.deepEqual(search(items, 'ai').map((i) => i.id), ['b']);
   assert.deepEqual(search(items, '').map((i) => i.group), ['Go to', 'Projects', 'Projects', 'Writing']);
   assert.deepEqual(search(items, 'python').map((i) => i.id), ['a']); // keyword match
+});
+
+test('hostLabel names the hosting platform', () => {
+  assert.equal(hostLabel('https://goal4u.netlify.app/'), 'Netlify');
+  assert.equal(hostLabel('https://goal4u.vercel.app'), 'Vercel');
+  assert.equal(hostLabel('https://gowra-api.onrender.com/docs'), 'Render');
+  assert.equal(hostLabel('https://www.example.com/x'), 'example.com');
+  assert.equal(hostLabel('not a url'), 'website');
+});
+test('liveOptions lists the main address first and skips empty ones', () => {
+  assert.deepEqual(liveOptions('https://a.netlify.app', 'https://a.vercel.app').map((o) => o.label), ['Netlify', 'Vercel']);
+  assert.deepEqual(liveOptions('https://a.netlify.app').map((o) => o.label), ['Netlify']);
+  assert.deepEqual(liveOptions(), []);
+});
+test('shouldAsk: only after 5 seconds away and before 30 minutes', () => {
+  const v = { title: 'X', url: 'https://x', t: 1_000_000 };
+  assert.equal(shouldAsk(null, 1_010_000), false);
+  assert.equal(shouldAsk(v, 1_002_000), false); // came back after 2 s: too soon
+  assert.equal(shouldAsk(v, 1_006_000), true);
+  assert.equal(shouldAsk(v, 1_000_000 + 31 * 60_000), false); // stale
+});
+test('every project mirror is a different host from its main link', async () => {
+  const { projects } = await import('../src/data/projects');
+  for (const p of projects.filter((x) => x.mirror)) {
+    assert.ok(p.link, `${p.slug} has a mirror but no link`);
+    assert.notEqual(new URL(p.link!).host, new URL(p.mirror!).host);
+  }
+});
+
+test('links follow the host the portfolio is opened on', () => {
+  const p = { link: 'https://a.netlify.app/', mirror: 'https://a.vercel.app/' };
+  assert.deepEqual(orient(p, 'gowrapavan.vercel.app'), { link: p.mirror, mirror: p.link });
+  assert.deepEqual(orient(p, 'gowrapavan.netlify.app'), p);
+  assert.deepEqual(orient(p, 'localhost'), p);
+  assert.deepEqual(orient({ link: 'https://x.onrender.com' }, 'gowrapavan.vercel.app'), { link: 'https://x.onrender.com' });
+  assert.equal(orientText('See https://a.netlify.app/x', 'gowrapavan.vercel.app', ['a']), 'See https://a.vercel.app/x');
+  assert.equal(orientText('See https://a.netlify.app/x', 'gowrapavan.netlify.app', ['a']), 'See https://a.netlify.app/x');
 });

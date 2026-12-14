@@ -8,7 +8,7 @@ export default function NotFound() {
       <SEO title="Page not found" noindex />
       <h1 style={{ fontSize: 'var(--fs-6)' }}>No page at {pathname}</h1>
       <p style={{ marginTop: 'var(--s-3)', maxWidth: '56ch', color: 'var(--muted)' }}>
-        The address may be mistyped or the page may have moved. Press <kbd className="kbd">Ctrl K</kbd> to search every project and post, or go back to the <Link className="link" to="/">overview</Link>.
+        The address may be mistyped or the page may have moved. Use the search button at the top to find any project or post, or go back to the <Link className="link" to="/">overview</Link>.
       </p>
     </div>
   );
